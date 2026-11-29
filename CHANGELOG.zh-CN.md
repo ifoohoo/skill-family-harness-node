@@ -1,5 +1,20 @@
 # 变更日志
 
+<!-- release-skill:changelog:start version=0.39.3 locale=zh-CN baseline=sha256:3d122b2989e2500477ff3db6d1d2ec8f6b5802198fe3b9398a5023abb04d1e3f -->
+## [0.39.3] - 2026-11-29
+
+随 Foundation 0.39.3 锁步补丁发布，优化中文说明表达，保持全部路径收容、原子写、有界子进程监督与持久状态账本接口兼容。
+
+### 变更
+
+- 锁步前移 FOUNDATION_PACKAGE_VERSION 至 0.39.3 并优化中文文档可读性（无运行时接口变更）。
+
+### 升级说明
+
+请与 skill-family-contracts@0.39.3 与 skill-family-engineering-kit@0.39.3 锁步升级。
+<!-- release-skill:changelog:end version=0.39.3 locale=zh-CN -->
+
+
 <!-- release-skill:changelog:start version=0.39.2 locale=zh-CN baseline=sha256:1f9250ee510807c7c66954024577f41ea3346b0cd4dc6f874593a510ba6b8a81 -->
 ## [0.39.2] - 2026-11-26
 

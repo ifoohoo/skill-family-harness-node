@@ -6,22 +6,22 @@
 
 # skill-family-harness-node
 
-<!-- release-skill:release-version: 0.39.2 -->
+<!-- release-skill:release-version: 0.39.3 -->
 
 Contracts 机制协议的**唯一默认 Node 实现**。这是一个薄运行时（thin runtime）：只实现机制协议，不引入业务语义，不做第二语言实现。
 
 <!-- release-skill:managed:start id=latest-release -->
-**0.39.2** (2026-11-26)
+**0.39.3** (2026-11-29)
 
-随 Foundation 0.39.2 锁步版本前移，保持全部既有安全运行时、进程监督、文件树观察与持久状态账本接口兼容。
+随 Foundation 0.39.3 锁步补丁发布，优化中文说明表达，保持全部路径收容、原子写、有界子进程监督与持久状态账本接口兼容。
 
 **变更**
 
-- 锁步前移 FOUNDATION_PACKAGE_VERSION 至 0.39.2，对齐 Contracts 1.23.0 契约底座。
+- 锁步前移 FOUNDATION_PACKAGE_VERSION 至 0.39.3 并优化中文文档可读性（无运行时接口变更）。
 
 **升级说明**
 
-请与 skill-family-contracts@0.39.2 与 skill-family-engineering-kit@0.39.2 锁步升级。
+请与 skill-family-contracts@0.39.3 与 skill-family-engineering-kit@0.39.3 锁步升级。
 <!-- release-skill:managed:end id=latest-release -->
 
 ## 解决的问题
@@ -32,11 +32,9 @@ Contracts 定义了「应当如何」，Harness 把它在 Node 运行时变成�
 
 Harness 消费 `skill-family-contracts`（工作区依赖），复用其方言路由的 Ajv validator、Kernel Protocol、冻结错误码与 fixture；不复制协议定义，不重新解释 Schema。它只实现机制：Schema 校验、原子写、路径收容、临时工作区、资源闭包、operation-request → operation-result 管道、业务中立的事件日志与派生快照。明确排除：业务语义、任务编排、Git 写入、模型调用、远程网络、发布状态。见 `HARNESS_EXCLUSIONS`。
 
-## 安装和最小示例
+## 安装与最小示例
 
-在正式发布前对本地 `0.39.2` 源码候选版本进行已授权开发验证时，可采用本地打包方式。
-
-将 `skill-family-contracts`、`skill-family-harness-node` 和 `skill-family-engineering-kit` 三个包分别打包至同一临时目录，并在新建的消费者项目中安装对应的精确版本 tarball 文件。
+在 `0.39.3` 正式发布到 npm registry 前，如需对本地候选工作树执行已授权的开发验证，可将 `skill-family-contracts`、`skill-family-harness-node` 与 `skill-family-engineering-kit` 分别打包到同一临时目录，并在新建消费者项目中安装对应的精确版本 `.tgz` 文件：
 
 ```sh
 pack_dir="$(mktemp -d)"
@@ -44,23 +42,21 @@ pack_dir="$(mktemp -d)"
 (cd packages/skill-family-harness-node && pnpm pack --pack-destination "$pack_dir")
 (cd packages/skill-family-engineering-kit && pnpm pack --pack-destination "$pack_dir")
 mkdir "$pack_dir/consumer" && (cd "$pack_dir/consumer" && npm init -y)
-(cd "$pack_dir/consumer" && npm install "$pack_dir/skill-family-contracts-0.39.2.tgz" "$pack_dir/skill-family-harness-node-0.39.2.tgz" "$pack_dir/skill-family-engineering-kit-0.39.2.tgz")
+(cd "$pack_dir/consumer" && npm install "$pack_dir/skill-family-contracts-0.39.3.tgz" "$pack_dir/skill-family-harness-node-0.39.3.tgz" "$pack_dir/skill-family-engineering-kit-0.39.3.tgz")
 ```
 
-该方式适用于本地候选版本的验证，不要求 `0.39.2` 版本的三个包已在 npm registry 发布。但安装过程中仍可能访问 registry 以获取第三方依赖。
+该方式仅用于验证本地工作树候选，不要求三个 `0.39.3` 包已在 npm registry 发布（安装第三方依赖时仍可能访问 registry）。
 
-当 `skill-family-harness-node@0.39.2` 在 npm registry 中正式发布后，可直接通过以下命令完成安装与操作。
+待 `skill-family-harness-node@0.39.3` 在 npm registry 正式上架后，直接按精确版本安装：
 
 ```sh
-npm install skill-family-harness-node@0.39.2
+npm install skill-family-harness-node@0.39.3
 npm info skill-family-harness-node --help
 ```
 
-此安装方式仅在 `0.39.2` 版本已实际公开发布后适用。本地源码候选验证与已发布版本的精确安装属于不同场景，不可互相覆盖。
+本地候选验证与线上精确版本安装属于两类独立事实，不能互相替代。
 
-历史版本 `0.39.0` 已作为独立版本正式发布，其发布状态与 `0.39.2` 候选验证无关联。
-
-以下为最小示例，演示在 Node 环境中校验一份契约文档：
+下面的最小示例演示如何在 Node 环境中校验一份契约文档：
 
 ```js
 // 发布后从已安装的消费者目录运行。

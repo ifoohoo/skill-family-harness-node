@@ -1,5 +1,20 @@
 # Changelog
 
+<!-- release-skill:changelog:start version=0.39.3 locale=en baseline=sha256:61f5a293f6aa5c5f566131178d7a1138680432b09699bfd06904f1348f4b137d -->
+## [0.39.3] - 2026-11-29
+
+Lockstep 0.39.3 patch release refining Chinese documentation clarity while preserving all safe filesystem, process supervision, tree observation, and durable state store APIs.
+
+### Changed
+
+- Advances FOUNDATION_PACKAGE_VERSION to 0.39.3 in lockstep and refines Chinese documentation readability with no runtime API changes.
+
+### Upgrade Notes
+
+Upgrade in lockstep with skill-family-contracts@0.39.3 and skill-family-engineering-kit@0.39.3.
+<!-- release-skill:changelog:end version=0.39.3 locale=en -->
+
+
 <!-- release-skill:changelog:start version=0.39.2 locale=en baseline=sha256:ea39f6c1915fa2047fd6ed0ea646457c06247f998aa9afda25aa3f2f5a817f68 -->
 ## [0.39.2] - 2026-11-26
 
