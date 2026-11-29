@@ -5,22 +5,22 @@
 
 # skill-family-harness-node
 
-<!-- release-skill:release-version: 0.39.3 -->
+<!-- release-skill:release-version: 0.39.4 -->
 
 The **single default Node implementation** of the Contracts mechanism protocol. This is a thin runtime: it only implements the mechanism protocol, introduces no business semantics, and does not provide a second-language implementation.
 
 <!-- release-skill:managed:start id=latest-release -->
-**0.39.3** (2026-11-29)
+**0.39.4** (2026-11-30)
 
-Lockstep 0.39.3 patch release refining Chinese documentation clarity while preserving all safe filesystem, process supervision, tree observation, and durable state store APIs.
+Lockstep 0.39.4 release advancing FOUNDATION_PACKAGE_VERSION while preserving all safe filesystem, process supervision, tree observation, and durable state store APIs.
 
 **Changed**
 
-- Advances FOUNDATION_PACKAGE_VERSION to 0.39.3 in lockstep and refines Chinese documentation readability with no runtime API changes.
+- Advances FOUNDATION_PACKAGE_VERSION to 0.39.4 in lockstep with no runtime API changes.
 
 **Upgrade Notes**
 
-Upgrade in lockstep with skill-family-contracts@0.39.3 and skill-family-engineering-kit@0.39.3.
+Upgrade in lockstep with skill-family-contracts@0.39.4 and skill-family-engineering-kit@0.39.4.
 <!-- release-skill:managed:end id=latest-release -->
 
 ## Problem It Solves
@@ -33,9 +33,9 @@ The Harness consumes `skill-family-contracts` (a workspace dependency), reusing 
 
 ## Installation and Minimal Example
 
-Before formal publication, authorized development verification of a local `0.39.3` source candidate may be required. Version `0.39.2` remains the previous published lockstep release.
+Before formal publication, authorized development verification of a local `0.39.4` source candidate may be required. Version `0.39.3` remains the previous published lockstep release.
 
-To verify the local working tree, pack all three working-tree packages into a single temporary directory and install those exact `0.39.3` tarballs in a new consumer project:
+To verify the local working tree, pack all three working-tree packages into a single temporary directory and install those exact `0.39.4` tarballs in a new consumer project:
 
 ```sh
 pack_dir="$(mktemp -d)"
@@ -43,15 +43,15 @@ pack_dir="$(mktemp -d)"
 (cd packages/skill-family-harness-node && pnpm pack --pack-destination "$pack_dir")
 (cd packages/skill-family-engineering-kit && pnpm pack --pack-destination "$pack_dir")
 mkdir "$pack_dir/consumer" && (cd "$pack_dir/consumer" && npm init -y)
-(cd "$pack_dir/consumer" && npm install "$pack_dir/skill-family-contracts-0.39.3.tgz" "$pack_dir/skill-family-harness-node-0.39.3.tgz" "$pack_dir/skill-family-engineering-kit-0.39.3.tgz")
+(cd "$pack_dir/consumer" && npm install "$pack_dir/skill-family-contracts-0.39.4.tgz" "$pack_dir/skill-family-harness-node-0.39.4.tgz" "$pack_dir/skill-family-engineering-kit-0.39.4.tgz")
 ```
 
-This process verifies the local candidate without requiring the three `0.39.3` packages to be published in the registry. Installing third-party dependencies may still contact the registry.
+This process verifies the local candidate without requiring the three `0.39.4` packages to be published in the registry. Installing third-party dependencies may still contact the registry.
 
-Only after the exact version `0.39.3` is formally available in the registry do the following installation and help commands apply:
+Only after the exact version `0.39.4` is formally available in the registry do the following installation and help commands apply:
 
 ```sh
-npm install skill-family-harness-node@0.39.3
+npm install skill-family-harness-node@0.39.4
 npm info skill-family-harness-node --help
 ```
 

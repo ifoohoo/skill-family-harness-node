@@ -6,22 +6,22 @@
 
 # skill-family-harness-node
 
-<!-- release-skill:release-version: 0.39.3 -->
+<!-- release-skill:release-version: 0.39.4 -->
 
 Contracts 机制协议的**唯一默认 Node 实现**。这是一个薄运行时（thin runtime）：只实现机制协议，不引入业务语义，不做第二语言实现。
 
 <!-- release-skill:managed:start id=latest-release -->
-**0.39.3** (2026-11-29)
+**0.39.4** (2026-11-30)
 
-随 Foundation 0.39.3 锁步补丁发布，优化中文说明表达，保持全部路径收容、原子写、有界子进程监督与持久状态账本接口兼容。
+随 Foundation 0.39.4 锁步前移发布：同步 FOUNDATION_PACKAGE_VERSION 至 0.39.4，保持全部路径收容、原子写、有界子进程监督与持久状态账本接口兼容。
 
 **变更**
 
-- 锁步前移 FOUNDATION_PACKAGE_VERSION 至 0.39.3 并优化中文文档可读性（无运行时接口变更）。
+- 锁步前移 FOUNDATION_PACKAGE_VERSION 至 0.39.4（无运行时接口变更）。
 
 **升级说明**
 
-请与 skill-family-contracts@0.39.3 与 skill-family-engineering-kit@0.39.3 锁步升级。
+请与 skill-family-contracts@0.39.4 与 skill-family-engineering-kit@0.39.4 锁步升级。
 <!-- release-skill:managed:end id=latest-release -->
 
 ## 解决的问题
@@ -34,7 +34,7 @@ Harness 消费 `skill-family-contracts`（工作区依赖），复用其方言�
 
 ## 安装与最小示例
 
-在 `0.39.3` 正式发布到 npm registry 前，如需对本地候选工作树执行已授权的开发验证，可将 `skill-family-contracts`、`skill-family-harness-node` 与 `skill-family-engineering-kit` 分别打包到同一临时目录，并在新建消费者项目中安装对应的精确版本 `.tgz` 文件：
+在 `0.39.4` 正式发布到 npm registry 前，如需对本地候选工作树执行已授权的开发验证，可将 `skill-family-contracts`、`skill-family-harness-node` 与 `skill-family-engineering-kit` 分别打包到同一临时目录，并在新建消费者项目中安装对应的精确版本 `.tgz` 文件：
 
 ```sh
 pack_dir="$(mktemp -d)"
@@ -42,15 +42,15 @@ pack_dir="$(mktemp -d)"
 (cd packages/skill-family-harness-node && pnpm pack --pack-destination "$pack_dir")
 (cd packages/skill-family-engineering-kit && pnpm pack --pack-destination "$pack_dir")
 mkdir "$pack_dir/consumer" && (cd "$pack_dir/consumer" && npm init -y)
-(cd "$pack_dir/consumer" && npm install "$pack_dir/skill-family-contracts-0.39.3.tgz" "$pack_dir/skill-family-harness-node-0.39.3.tgz" "$pack_dir/skill-family-engineering-kit-0.39.3.tgz")
+(cd "$pack_dir/consumer" && npm install "$pack_dir/skill-family-contracts-0.39.4.tgz" "$pack_dir/skill-family-harness-node-0.39.4.tgz" "$pack_dir/skill-family-engineering-kit-0.39.4.tgz")
 ```
 
-该方式仅用于验证本地工作树候选，不要求三个 `0.39.3` 包已在 npm registry 发布（安装第三方依赖时仍可能访问 registry）。
+该方式仅用于验证本地工作树候选，不要求三个 `0.39.4` 包已在 npm registry 发布（安装第三方依赖时仍可能访问 registry）。
 
-待 `skill-family-harness-node@0.39.3` 在 npm registry 正式上架后，直接按精确版本安装：
+待 `skill-family-harness-node@0.39.4` 在 npm registry 正式上架后，直接按精确版本安装：
 
 ```sh
-npm install skill-family-harness-node@0.39.3
+npm install skill-family-harness-node@0.39.4
 npm info skill-family-harness-node --help
 ```
 

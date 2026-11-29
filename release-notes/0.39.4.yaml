@@ -1,0 +1,15 @@
+version: 0.39.4
+date: 2026-11-30
+locales:
+  zh-CN:
+    summary: 随 Foundation 0.39.4 锁步前移发布：同步 FOUNDATION_PACKAGE_VERSION 至 0.39.4，保持全部路径收容、原子写、有界子进程监督与持久状态账本接口兼容。
+    upgradeNotes: 请与 skill-family-contracts@0.39.4 与 skill-family-engineering-kit@0.39.4 锁步升级。
+    changes:
+      changed:
+        - 锁步前移 FOUNDATION_PACKAGE_VERSION 至 0.39.4（无运行时接口变更）。
+  en:
+    summary: Lockstep 0.39.4 release advancing FOUNDATION_PACKAGE_VERSION while preserving all safe filesystem, process supervision, tree observation, and durable state store APIs.
+    upgradeNotes: Upgrade in lockstep with skill-family-contracts@0.39.4 and skill-family-engineering-kit@0.39.4.
+    changes:
+      changed:
+        - Advances FOUNDATION_PACKAGE_VERSION to 0.39.4 in lockstep with no runtime API changes.
