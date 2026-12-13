@@ -1,5 +1,20 @@
 # Changelog
 
+<!-- release-skill:changelog:start version=0.39.5 locale=en baseline=sha256:a9ae86bc9519ed88b0755cba95de60e038a24b7e458da5fdd9b15401b77987df -->
+## [0.39.5] - 2026-12-13
+
+Lockstep 0.39.5 release advancing FOUNDATION_PACKAGE_VERSION while preserving all safe filesystem, process supervision, tree observation, and durable state store APIs.
+
+### Changed
+
+- Advances FOUNDATION_PACKAGE_VERSION to 0.39.5 in lockstep with no runtime API changes.
+
+### Upgrade Notes
+
+Upgrade in lockstep with skill-family-contracts@0.39.5 and skill-family-engineering-kit@0.39.5.
+<!-- release-skill:changelog:end version=0.39.5 locale=en -->
+
+
 <!-- release-skill:changelog:start version=0.39.4 locale=en baseline=sha256:5c9b28242a9b965acc5cc10b1de561ce89c201002e9799163f8cc3d337a21f8b -->
 ## [0.39.4] - 2026-11-30
 

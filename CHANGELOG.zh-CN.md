@@ -1,5 +1,20 @@
 # 变更日志
 
+<!-- release-skill:changelog:start version=0.39.5 locale=zh-CN baseline=sha256:0e923b601bd8af614145d2a0cff58ec73a3d43ce66aec25ef917c48da4692041 -->
+## [0.39.5] - 2026-12-13
+
+随 Foundation 0.39.5 锁步前移发布：同步 FOUNDATION_PACKAGE_VERSION 至 0.39.5，保持全部路径收容、原子写、有界子进程监督与持久状态账本接口兼容。
+
+### 变更
+
+- 锁步前移 FOUNDATION_PACKAGE_VERSION 至 0.39.5（无运行时接口变更）。
+
+### 升级说明
+
+请与 skill-family-contracts@0.39.5 与 skill-family-engineering-kit@0.39.5 锁步升级。
+<!-- release-skill:changelog:end version=0.39.5 locale=zh-CN -->
+
+
 <!-- release-skill:changelog:start version=0.39.4 locale=zh-CN baseline=sha256:9c5ef50727511751f10c10fd3e1cf60e3ca319bb25ec0282a76ec1843e7c5834 -->
 ## [0.39.4] - 2026-11-30
 
